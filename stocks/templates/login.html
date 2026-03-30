@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auth | Stock Market Analyzer</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-card { background: #161b22; border: 1px solid #30363d; padding: 40px; border-radius: 15px; width: 350px; text-align: center; }
+        h2 { color: #4CAF50; margin-bottom: 25px; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #4CAF50; border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        a { color: #4CAF50; text-decoration: none; font-size: 0.9rem; margin-top: 15px; display: block; }
+        
+        /* Toast Styling */
+        #status-toast {
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%); 
+            z-index: 10000; min-width: 350px; text-align: center; padding: 15px; 
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: white; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: all 0.4s ease;
+        }
+        .hidden { display: none !important; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div id="status-toast" class="hidden"></div>
+
+    <div class="auth-card">
+        <h2>Login</h2>
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Sign In</button>
+        </form>
+        <a href="{% url 'register' %}">Don't have an account? Register</a>
+    </div>
+
+    <script>
+        function showStatus(message, isSuccess) {
+            const toast = document.getElementById('status-toast');
+            toast.innerText = message;
+            toast.style.backgroundColor = isSuccess ? "#4CAF50" : "#ff4b4b";
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.style.opacity = "1"; }, 10);
+            
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.classList.add('hidden'), 500);
+            }, 4000);
+        }
+
+        // Catch Django messages (Invalid password, account not found)
+        {% if messages %}
+            {% for message in messages %}
+                showStatus("{{ message }}", {% if message.tags == 'success' %}true{% else %}false{% endif %});
+            {% endfor %}
+        {% endif %}
+    </script>
+</body>
+</html>

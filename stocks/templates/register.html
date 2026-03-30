@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account | Stock Market Analyzer</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-card { background: #161b22; border: 1px solid #30363d; padding: 40px; border-radius: 20px; width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: #4CAF50; margin-top: 0; font-size: 1.8rem; text-align: center; }
+        input { width: 100%; padding: 14px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 10px; box-sizing: border-box; margin-bottom: 15px; }
+        button { width: 100%; padding: 14px; background: #4CAF50; border: none; color: white; font-weight: bold; border-radius: 10px; cursor: pointer; font-size: 1rem; }
+        .switch-text { text-align: center; margin-top: 20px; font-size: 0.85rem; }
+        .switch-text a { color: #4CAF50; text-decoration: none; font-weight: bold; }
+        
+        #status-toast {
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%); 
+            z-index: 10000; min-width: 350px; text-align: center; padding: 15px; 
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: white; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: all 0.4s ease;
+        }
+        .hidden { display: none !important; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div id="status-toast" class="hidden"></div>
+
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Register Now</button>
+        </form>
+        <div class="switch-text">Already have an account?
+            <a href="{% url 'login' %}"> Login</a>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, isSuccess) {
+            const toast = document.getElementById('status-toast');
+            toast.innerText = message;
+            toast.style.backgroundColor = isSuccess ? "#4CAF50" : "#ff4b4b";
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.style.opacity = "1"; }, 10);
+            
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.classList.add('hidden'), 500);
+            }, 4000);
+        }
+
+        {% if messages %}
+            {% for message in messages %}
+                showStatus("{{ message }}", {% if message.tags == 'success' %}true{% else %}false{% endif %});
+            {% endfor %}
+        {% endif %}
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0d1117; /* Dark background like GitHub/TradingView */
+    color: #e6edf3;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* --- Animated Background --- */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #161b22 0%, #0d1117 100%);
+    z-index: -1;
+}
+
+.background-animation::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+    opacity: 0.1;
+    animation: move-background 100s linear infinite;
+}
+
+@keyframes move-background {
+    from { transform: translate(0, 0); }
+    to { transform: translate(5%, 5%); }
+}
+
+/* --- Layout Container --- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(22, 27, 34, 0.8);
+    backdrop-filter: blur(12px); /* Glass effect */
+    border: 1px solid rgba(48, 54, 61, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Header & Insight Card --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 20px;
+}
+
+.app-title {
+    font-size: 2.2rem;
+    color: #4CAF50; /* Signature Green */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.market-insights-card {
+    background: rgba(35, 134, 54, 0.1);
+    border: 1px solid #238636;
+    padding: 15px 25px;
+    border-radius: 12px;
+    max-width: 350px;
+}
+
+.market-insights-card h3 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #4CAF50;
+}
+
+.insight-text {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #8b949e;
+}
+
+/* --- Input Section --- */
+.input-section {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.stock-input-field {
+    width: 60%;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    background: #0d1117;
+    border: 2px solid #30363d;
+    border-radius: 30px;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.stock-input-field:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+
+/* --- Graph Section --- */
+.graph-container {
+    height: 450px;
+    background: rgba(13, 17, 23, 0.5);
+    border-radius: 15px;
+    border: 1px solid #30363d;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* --- Info Grid --- */
+.info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background: rgba(48, 54, 61, 0.2);
+    border-radius: 15px;
+}
+
+.info-section h2 {
+    grid-column: 1 / -1;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.info-section p {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    color: #8b949e;
+}
+
+.info-section span {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* --- Success/Error Colors --- */
+.green { color: #4CAF50 !important; }
+.red { color: #ff6347 !important; }
+
+.error-message {
+    color: #ff6347;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- Logout Button --- */
+.logout-btn {
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #ff6347 !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(255, 99, 71, 0.4);
+}
